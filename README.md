@@ -1,59 +1,57 @@
-# Quantitative Research Portfolio
+# Quantitative research portfolio
 
-[GitHub profile](https://github.com/MJNolan37) / Portfolio
+[Matthew Nolan](https://github.com/MJNolan37) · [Current project](https://github.com/MJNolan37/augur-monetary-dynamics) · [Open Atlas](https://mjnolan37.github.io/vd-cloud/) · [Research workflow](https://github.com/MJNolan37/ai-research-playbook)
 
-Research pipelines, statistical validation and interactive tools built with public or synthetic data. This index provides the evidence and scope behind the short project summaries on my profile.
+**What changes when a convincing chart meets a simpler test?** That question runs through my work on market regimes, equity returns and inflation. The projects below show where I kept a useful measure, narrowed a sample or decided to stop.
 
-## Project Index
+| Project | Decision | Evidence |
+| --- | --- | --- |
+| [Augur](https://github.com/MJNolan37/augur-monetary-dynamics) | Compare inflation forecasts on the same dates | [Run the demo](https://github.com/MJNolan37/augur-monetary-dynamics#run-the-demo) · [Test results](https://github.com/MJNolan37/augur-monetary-dynamics/blob/main/docs/preview.md) |
+| [V&D Cloud and Atlas](https://github.com/MJNolan37/vd-cloud) | Keep the descriptive measures after a negative result | [Baseline comparisons](https://github.com/MJNolan37/vd-cloud#verified-revised-results) |
+| [Project Parallax](https://github.com/MJNolan37/Project-Parallax) | Set a coverage threshold before testing a hypothesis | [Research log](https://github.com/MJNolan37/Project-Parallax/blob/main/RESEARCH_LOG.md) |
+| [Options Positioning Research](https://github.com/MJNolan37/options-positioning-research) | Check the contract data before interpreting a chart | [Pipeline](https://github.com/MJNolan37/options-positioning-research#5-engineering-pipeline) · [Example checks](https://github.com/MJNolan37/options-positioning-research/blob/main/results/published_check_summary.json) |
 
-| Project | What I built | Inspect |
-|---|---|---|
-| V&D Cloud and Atlas | Volatility-and-dispersion research pipeline and a descriptive monitoring dashboard | [Research](https://github.com/MJNolan37/vd-cloud) · [Dashboard](https://mjnolan37.github.io/vd-cloud/) |
-| Project Parallax | Market / industry / firm variance decomposition and staged research validation | [Repository](https://github.com/MJNolan37/Project-Parallax) |
-| Options Positioning Research | Synthetic option-chain pipeline, engineered features and descriptive charts | [Repository](https://github.com/MJNolan37/options-positioning-research) |
-| AI Research Playbook | Documented research workflow and reusable templates | [Playbook](https://github.com/MJNolan37/ai-research-playbook) |
+## Current work · Comparing forecasts in Augur
 
-## V&D Cloud and Atlas
+Suppose one inflation model misses a few difficult months because an input arrived late. Its average error could look better even if it made worse forecasts on every month the models shared.
 
-Built an Ichimoku-inspired regime framework using volatility and cross-sectional dispersion, first for QQQ and then for a developed-market ETF panel. The work includes data preparation, baseline comparisons, HAC/Newey-West inference, permutation diagnostics and retrospective chronological stability analysis.
+In [Augur](https://github.com/MJNolan37/augur-monetary-dynamics), I require every model in a ranking to forecast the same months at the same horizon. A separate view shows how each model did over its longest available history. The dashboard also distinguishes verified publication dates from estimates.
 
-**Result and scope.** The revised analysis did not establish predictive validity or a consistent advantage over simpler baselines. The [canonical evidence table](https://github.com/MJNolan37/vd-cloud#verified-revised-results) separates exploratory threshold crossings from validated findings. No selection or multiplicity correction was applied; the later period was retrospective, not an untouched holdout.
+**Try it.** In the [local synthetic demo](https://github.com/MJNolan37/augur-monetary-dynamics#try-the-first-comparison), nine models share 394 forecast dates at a 12-month horizon. Change the horizon to 24 months and the common sample falls to 370. The demo deliberately links money growth to inflation, so you can inspect the comparison before working with economic data.
 
-### Atlas: the descriptive dashboard
+**Open question.** Can a model using M2 growth beat the forecast that inflation will persist? I published the source for review and left that question open. Authenticated FRED and ALFRED integration still needs verification.
 
-Atlas turns the descriptive learning into an interactive TQQQ monitoring view, with QQQ as a return-alignment benchmark. It displays a saved, manually regenerated daily-data snapshot rather than live quotes. Its provisional state labels are descriptive, with no validated forecasting claim.
+[Development history](https://github.com/MJNolan37/augur-monetary-dynamics/blob/main/CHANGELOG.md) · [Validation design](https://github.com/MJNolan37/augur-monetary-dynamics/blob/main/docs/validation/README.md) · [Results and limits](https://github.com/MJNolan37/augur-monetary-dynamics/blob/main/docs/preview.md)
 
-[Research and reproduction instructions](https://github.com/MJNolan37/vd-cloud) · [Open Atlas](https://mjnolan37.github.io/vd-cloud/) · [Dashboard calculations](https://github.com/MJNolan37/vd-cloud/tree/main/atlas)
+## What I kept after a negative result
 
-## Project Parallax
+I wanted to know whether the logic of an Ichimoku cloud could identify useful market regimes from volatility and the dispersion of returns across securities. In [V&D Cloud](https://github.com/MJNolan37/vd-cloud), I tested the idea on QQQ and then on a panel of developed-market ETFs.
 
-Rebuilt a published three-component equity variance decomposition on public data for 2010–2024. Completed Phase 1 measurement work with 24 known-answer validation cases, documented coverage and missing-data decisions, and disclosed a frozen Phase 2 specification with synthetic implementation validation.
+The revised analysis found no consistent advantage over simpler baselines. I treated the later period as a retrospective check because the record doesn’t establish that I fixed every choice before that period began. The exploratory tests also lacked a correction for the number of comparisons.
 
-**Sample and interpretation.** The sample projects current S&P 500 members backward. It covers large caps and carries survivorship bias whose direction and magnitude have not been established for this dataset. The [Campbell et al. (2022) paper](https://www.nber.org/system/files/working_papers/w29916/w29916.pdf) provides the post-2001 comparison benchmark.
+I kept the descriptive measures. [Atlas](https://mjnolan37.github.io/vd-cloud/) puts them in a browser dashboard for TQQQ, with QQQ as a reference. The page shows a saved snapshot that I update manually.
 
-**Next-stage boundary.** At the [October 25, 2026 status snapshot](https://github.com/MJNolan37/Project-Parallax/blob/38411cc050696efde85d7702c9a11b9ad985c693/docs/A1_STATUS.md), the H1 critical value remained unresolved and no empirical H1/H2 analysis had been run. Implementation validation and the research hypotheses are separate milestones.
+[Revised results](https://github.com/MJNolan37/vd-cloud#verified-revised-results) · [Dashboard calculations](https://github.com/MJNolan37/vd-cloud/tree/main/atlas)
 
-[Repository and methodology](https://github.com/MJNolan37/Project-Parallax) · [Validation-gate case study](https://github.com/MJNolan37/ai-research-playbook/blob/main/case-studies/parallax-validation-gate.md)
+## When I narrowed the sample and paused testing
 
-## Options Positioning Research
+In [Project Parallax](https://github.com/MJNolan37/Project-Parallax), I rebuilt a published method for separating equity return variation into market, industry and firm components. I excluded 2005–2009 when coverage fell short of the 85% threshold. The remaining 2010–2024 sample projects current S&P 500 members backward, so survivorship bias limits what it can tell us about the historical market.
 
-Built a synthetic option-chain research testbed: a documented schema, wide-to-long contract normalization, eight positioning and liquidity features, cumulative open-interest terrain, automated validation and charts across a 65-date series.
+I completed the measurement stage with 24 known-answer cases. At the [October 25, 2026 review](https://github.com/MJNolan37/Project-Parallax/blob/38411cc050696efde85d7702c9a11b9ad985c693/docs/A1_STATUS.md), the critical value for the first hypothesis was unresolved. I held both empirical tests while that decision remained open.
 
-**Validation and scope.** The [saved single-snapshot check report](https://github.com/MJNolan37/options-positioning-research/blob/main/results/published_check_summary.json) covers 2,090 contracts dated July 20, 2026, with 10 checks passing, two informational and none failing. That report covers one snapshot; the longer series has descriptive analysis. All option-chain values are synthetic, apart from the underlying's real daily price path. The project demonstrates engineering and representation without establishing predictive or trading performance.
+[Replication notebook](https://github.com/MJNolan37/Project-Parallax/blob/main/notebooks/02_historical_replication.ipynb) · [Comparison paper](https://www.nber.org/system/files/working_papers/w29916/w29916.pdf) · [Case study](https://github.com/MJNolan37/ai-research-playbook/blob/main/case-studies/parallax-validation-gate.md)
 
-[Repository, pipeline and charts](https://github.com/MJNolan37/options-positioning-research)
+## How much data did the checks cover?
 
-## Research Workflow
+For [Options Positioning Research](https://github.com/MJNolan37/options-positioning-research), I converted wide option-chain tables into one row per contract, engineered eight positioning and liquidity features, and charted changes in open interest across 65 dates. The option chains are synthetic. The underlying price path uses daily market data.
 
-[AI Research Playbook](https://github.com/MJNolan37/ai-research-playbook) documents how I frame AI-assisted work, check claims, retain decision authority and record what each build teaches me. Its main case follows Parallax's calibration gate at the documented snapshot.
+The [saved check report](https://github.com/MJNolan37/options-positioning-research/blob/main/results/published_check_summary.json) covers 2,090 contracts on **one date**, July 20, 2026. Ten checks passed and two were informational. I use the longer series to illustrate how to represent gaps and changes in positioning. Predictive performance remains untested.
 
-[Read the playbook](https://github.com/MJNolan37/ai-research-playbook) · [Reusable templates](https://github.com/MJNolan37/ai-research-playbook/tree/main/templates)
+## How I work
 
-## Tools Used in These Projects
+My [AI Research Playbook](https://github.com/MJNolan37/ai-research-playbook) explains how I frame a question, use tools to implement and challenge a method, and decide what the evidence supports. It includes [templates](https://github.com/MJNolan37/ai-research-playbook/tree/main/templates) for research plans, handoffs and decisions.
 
-Python · pandas · NumPy · statsmodels · Plotly · Matplotlib · Jupyter · Git
-
-AI tools assist implementation and review. The research questions, methodological decisions and final interpretations are mine.
+**Tools** · Python · pandas · NumPy · statsmodels · Plotly · Dash · Matplotlib · Jupyter · Git
 
 ## License
 
